@@ -282,6 +282,9 @@ API-digest-matched zip (§5).
 
 ## 11. Operating conditions ("no writer but the workflow")
 
+The built promotion CLI requires Node.js `>=22.12.0`. Select Node.js 24 in workflows that
+build or run it.
+
 The CAS protects ordering only among writers that use it. Required around it:
 
 - a dedicated credential that can push only the ledger ref, used only by the allowed workflow(s);
