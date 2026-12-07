@@ -7,7 +7,7 @@
 - `pnpm test` (Vitest runs `test/**/*.test.ts`)
 
 ## Architecture
-- `src/cli/` is the release-evidence CLI. `src/core/` assembles bundles and folds the release-event ledger, and `src/manifest/` builds content manifests.
+- `src/cli/` is the release-evidence CLI. `src/core/` validates and digests existing bundle JSON and folds the release-event ledger, and `src/manifest/` builds content manifests.
 - `src/promotion/` implements the promotion ledger and GitHub Pages integration. See `docs/promotion-protocol.md` for the protocol.
 - `src/shadow/` implements the offline evaluator. `src/shadow-cli/` handles CLI input, output and loading vendored contracts.
 - `vendor/playbook-contracts/` and `vendor/playbook-shared/` contain pinned contracts and shared helpers from `ai-agent-skills-playbook`. See the `VENDORED.md` in each directory for provenance.
