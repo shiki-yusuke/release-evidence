@@ -10,7 +10,8 @@ approved.
 
 ## See the core proof in 60 seconds
 
-From a checkout with Node.js 22 and pnpm 10:
+The built CLI requires Node.js `>=22.12.0`. Building and testing this checkout requires
+Node.js `>=22.13.0` and pnpm 10. Use Node.js 24 for the following example:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -22,9 +23,16 @@ Actual output from the current fixture directory:
 
 ```json
 {
-  "digest": "sha256:b3cbf8ff1cc62fe4e5baf4ec05f4e410a63d2ae3e3410cd73b6e55c6e98964a4",
+  "digest": "sha256:2aa7db704a75f270293a5a2aafe963cf59d895a60079a928ed6d322bea654772",
   "manifest": {
-    "concurrent-append-worker.mjs": "sha256:cdcab2ccf5f63434cfb44522b13e24bbc2025b003bd570c9ee381858cb7928c9"
+    "concurrent-append-worker.mjs": "sha256:cdcab2ccf5f63434cfb44522b13e24bbc2025b003bd570c9ee381858cb7928c9",
+    "promotion-authorize-worker.mjs": "sha256:b75dd4c4c7f8d2a4e575c50aadbdfdb68285f913ed6a2650aebcb8bc2a8c365f",
+    "replay-packs/lane-backed/README.md": "sha256:7f195351eab7f02aa3a4f968eeea8a747b22f2fa8d777b2070ed0b23161e881a",
+    "replay-packs/lane-backed/expected.json": "sha256:6982743519bb326cf0825dd26f700c9b7b943e2743c507ef7ad883ddf90c6401",
+    "replay-packs/lane-backed/input.json": "sha256:004990f2168af207bb493859ec64b0ef92af1a7ed19ce58d0604ed4176d72e0f",
+    "replay-packs/lane-ref-omitted/README.md": "sha256:fdc53216d62bbfa18311b2ed429d8e8d73b99195c133ee986a317c90313afdd8",
+    "replay-packs/lane-ref-omitted/expected.json": "sha256:a210ac0e536dd11f55f336b914944a4bb27fee0f30d57561b907fec8ed29c8d3",
+    "replay-packs/lane-ref-omitted/input.json": "sha256:5c5ad3d8714e9149cf5188a66712d2e2495674f21815cb15d66d66659f410e8f"
   }
 }
 ```
