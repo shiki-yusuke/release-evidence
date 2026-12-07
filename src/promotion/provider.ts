@@ -207,7 +207,7 @@ export function parseLinkHeader(value: string): LinkValue[] | null {
     if (close < 0) return null;
     const link: LinkValue = { uri: value.slice(i + 1, close), params: new Map() };
     i = close + 1;
-    for (;;) {
+    while (true) {
       ws();
       if (i >= n || value[i] === ",") break;
       if (value[i] !== ";") return null;
@@ -472,9 +472,10 @@ export class GitHubProvider {
    * updated_at that is not a strict RFC 3339 instant (parseStrictInstant), a Link header that
    * cannot be parsed, an error, or MAX_DEPLOYMENT_PAGES pages = incomplete. An invalid `since`
    * is the caller's error (exit 3). */
-  async listDeployments(opts: { environment: string; since: string }): Promise<
-    Listing<Deployment>
-  > {
+  async listDeployments(opts: {
+    environment: string;
+    since: string;
+  }): Promise<Listing<Deployment>> {
     const since = parseStrictInstant(opts.since);
     if (since === null) {
       throw new PromotionError(

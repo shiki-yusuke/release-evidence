@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   INPUT_ERROR_CODES,
-  UNKNOWN_REASON_CODES,
   inputError,
   isInputErrorCode,
   isUnknownReasonCode,
   laneRefOmittedReason,
+  UNKNOWN_REASON_CODES,
   unknownReason,
 } from "../src/shadow/reasons.js";
 

@@ -9,23 +9,23 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { runPromote } from "../src/promotion/commands.js";
 import { EXIT } from "../src/promotion/types.js";
 import {
-  HEAD_SHA,
-  RUN_ID,
-  SHA,
-  type Sandbox,
-  T0,
   addSeconds,
   addSourceRun,
   authorizeFlags,
   deps,
   forceRemoteCommit,
   git,
+  HEAD_SHA,
   makeApproval,
   makeSandbox,
   newLedgerClone,
+  RUN_ID,
   remoteHead,
   remoteLedger,
+  type Sandbox,
+  SHA,
   sendFlags,
+  T0,
   writeAuthority,
 } from "./promotion-fixtures.js";
 

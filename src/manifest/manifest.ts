@@ -5,7 +5,7 @@
 // itself (it cannot contain its own digest). Symlinks are not followed anywhere, including at
 // the root -- a site that needs them fails preparation, per the protocol.
 
-import { lstatSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { canonicalize, sha256hex } from "#vendor/jcs.mjs";
 

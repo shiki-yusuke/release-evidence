@@ -21,8 +21,11 @@ import { checkApprovalEvent } from "./authority.js";
 import {
   type ApprovalEvent,
   type AuthorizedEvent,
+  canonicalTarget,
   type EffectRequestedEvent,
   type EffectSendEvent,
+  isCalendarTimestamp,
+  jcsDigest,
   type LateEffectDetectedEvent,
   type LateEffectResolvedEvent,
   PROMOTION_SCHEMA_VERSION,
@@ -30,13 +33,10 @@ import {
   type PromotionEventDraft,
   type PromotionId,
   type PromotionTarget,
+  promotionKey,
   type RevokedAfterConsumeEvent,
   TERMINAL_OUTCOME,
   type TerminalEvent,
-  canonicalTarget,
-  isCalendarTimestamp,
-  jcsDigest,
-  promotionKey,
 } from "./types.js";
 
 const SCHEMA_FILE = "promotion-event.schema.json";
@@ -308,7 +308,7 @@ export function foldPromotionLedger(events: unknown[]): PromotionFoldResult {
   const ingestedAnywhere = new Set<string>();
   const seenIds = new Set<string>();
 
-  events.forEach((raw, idx) => {
+  function applyEvent(raw: unknown, idx: number) {
     const line = idx + 1;
     const reasons = validatePromotionEvent(raw);
     if (reasons.length > 0) {
@@ -316,7 +316,9 @@ export function foldPromotionLedger(events: unknown[]): PromotionFoldResult {
       return;
     }
     const ev = raw as PromotionEvent;
-    const bad = (msg: string) => problems.push(`line ${line} (${ev.kind} ${ev.event_id}): ${msg}`);
+    const bad = (msg: string): void => {
+      problems.push(`line ${line} (${ev.kind} ${ev.event_id}): ${msg}`);
+    };
     if (seenIds.has(ev.event_id)) {
       bad("duplicate_event_id");
       return;
@@ -498,7 +500,12 @@ export function foldPromotionLedger(events: unknown[]): PromotionFoldResult {
         return;
       }
     }
-  });
+  }
+
+  const eventCount = events.length;
+  for (let idx = 0; idx < eventCount; idx++) {
+    if (idx in events) applyEvent(events[idx], idx);
+  }
 
   for (const state of targets.values()) {
     state.lockReasons = lockReasonsOf(state);

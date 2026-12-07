@@ -13,27 +13,27 @@ import {
   PROMOTE_USAGE,
   runPromote,
 } from "../src/promotion/commands.js";
-import { type GitRunner, execGit } from "../src/promotion/git-cas.js";
+import { execGit, type GitRunner } from "../src/promotion/git-cas.js";
 import { GitHubProvider, quoteUnsafeIntegers } from "../src/promotion/provider.js";
 import { EXIT } from "../src/promotion/types.js";
 import {
-  EXECUTOR_RUN_ID,
-  HEAD_SHA,
-  RUN_ID,
-  type Sandbox,
-  T0,
   addSeconds,
   addSourceRun,
   authorizeFlags,
   deps,
+  EXECUTOR_RUN_ID,
   evidenceArchiveOf,
+  HEAD_SHA,
   jcs,
   makeApproval,
   makeSandbox,
+  RUN_ID,
   remoteHead,
   remoteLedger,
+  type Sandbox,
   sendFlags,
   sha256Bytes,
+  T0,
   writeAuthority,
   writeEvidenceArchive,
 } from "./promotion-fixtures.js";

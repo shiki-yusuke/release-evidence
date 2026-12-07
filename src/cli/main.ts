@@ -13,7 +13,7 @@
 // 3 = the fold or a production gate rejected the transition -- the ledger is untouched. 1 =
 // `status`/`audit` ran successfully but found the ledger/collection itself unhealthy.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { sha256hex } from "#vendor/jcs.mjs";
 import { bundleDigest as computeBundleDigest, validateBundle } from "../core/bundle.js";

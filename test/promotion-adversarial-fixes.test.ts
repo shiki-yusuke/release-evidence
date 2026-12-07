@@ -18,7 +18,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runPromote } from "../src/promotion/commands.js";
 import { buildEvent } from "../src/promotion/fold.js";
-import { type GitRunner, execGit } from "../src/promotion/git-cas.js";
+import { execGit, type GitRunner } from "../src/promotion/git-cas.js";
 import {
   type FetchFn,
   GitHubProvider,
@@ -26,27 +26,27 @@ import {
   parseLinkHeader,
   parseStrictInstant,
 } from "../src/promotion/provider.js";
-import { TarError, readTar } from "../src/promotion/tar.js";
-import { EXIT, PromotionError, jcsDigest } from "../src/promotion/types.js";
+import { readTar, TarError } from "../src/promotion/tar.js";
+import { EXIT, jcsDigest, PromotionError } from "../src/promotion/types.js";
 import {
-  HEAD_SHA,
-  REPO,
-  RUN_ID,
-  type Sandbox,
-  T0,
   addSeconds,
   addSourceRun,
   authorizeFlags,
   deps,
   forceRemoteCommit,
   git,
+  HEAD_SHA,
   makeApproval,
   makeSandbox,
   newLedgerClone,
   pagesZipOf,
+  REPO,
+  RUN_ID,
   remoteHead,
   remoteLedger,
+  type Sandbox,
   sendFlags,
+  T0,
   writeAuthority,
   writePagesArchive,
 } from "./promotion-fixtures.js";

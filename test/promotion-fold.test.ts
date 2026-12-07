@@ -11,7 +11,7 @@ import type {
   PromotionId,
   PromotionTarget,
 } from "../src/promotion/types.js";
-import { HEAD_SHA, SHA, jcs, makeApproval } from "./promotion-fixtures.js";
+import { HEAD_SHA, jcs, makeApproval, SHA } from "./promotion-fixtures.js";
 
 const TARGET: PromotionTarget = { repository: "acme/site", environment: "github-pages" };
 const OTHER: PromotionTarget = { repository: "acme/other", environment: "github-pages" };

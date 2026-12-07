@@ -29,7 +29,6 @@
 //   editing any other field would.
 
 import { describe, expect, it } from "vitest";
-import { checkReceiptAgainstVendoredVerifier } from "../src/shadow-cli/vendor-loader.js";
 import { evaluate } from "../src/shadow/evaluate.js";
 import type {
   CandidateReceipt,
@@ -48,6 +47,7 @@ import {
   verifyPredicateProjection,
   verifyRecordDigest,
 } from "../src/shadow/verify.js";
+import { checkReceiptAgainstVendoredVerifier } from "../src/shadow-cli/vendor-loader.js";
 import {
   validBundleContent,
   validReviewFindingContent,
@@ -190,7 +190,7 @@ describe("tamper injection: record content edited, declared digest left stale (â
 
 describe("tamper injection: â‘£ pointer digest substituted (record pool itself untampered)", () => {
   it("bundle.lane_ref.verification_digest swapped to a digest nothing in the pool has -> verification_coverage stays evaluated but unknown/referent_unresolved, never a silent pass", () => {
-    const { manifest, bundle, verification, reviewFinding } = fullPool();
+    const { manifest, verification, reviewFinding } = fullPool();
     const swappedContent = validBundleContent({
       release_id: "spec-lane@0.7.0",
       lane_ref: { verification_digest: SHA("attacker-substituted") },

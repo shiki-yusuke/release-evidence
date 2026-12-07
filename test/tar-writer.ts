@@ -1,7 +1,7 @@
 // Test-only tar writer: builds `artifact.tar` archives for src/promotion/tar.ts, including
 // deliberately broken ones (every header field can be overridden).
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export interface TarEntrySpec {

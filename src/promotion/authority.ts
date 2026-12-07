@@ -16,7 +16,7 @@ import { canonicalize } from "#vendor/jcs.mjs";
 import { scanPersonalDimensions } from "#vendor/personal-dimensions.mjs";
 import { createValidator } from "#vendor/schema-validator.mjs";
 import type { GitRunner } from "./git-cas.js";
-import { type ApprovalEvent, PromotionError, isCalendarTimestamp, jcsDigest } from "./types.js";
+import { type ApprovalEvent, isCalendarTimestamp, jcsDigest, PromotionError } from "./types.js";
 
 const APPROVAL_SCHEMA_FILE = "release-approval-event.schema.json";
 const APPROVAL_SCHEMA_DIR = fileURLToPath(

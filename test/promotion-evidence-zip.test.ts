@@ -7,20 +7,20 @@ import { rmSync, writeFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runPromote } from "../src/promotion/commands.js";
 import { EXIT } from "../src/promotion/types.js";
-import { MAX_ENTRY_BYTES, ZipError, crc32, extractZipEntries } from "../src/promotion/zip.js";
+import { crc32, extractZipEntries, MAX_ENTRY_BYTES, ZipError } from "../src/promotion/zip.js";
 import {
-  RUN_ID,
-  type Sandbox,
   authorizeFlags,
   deps,
   evidenceZip,
   makeApproval,
   makeSandbox,
+  RUN_ID,
   remoteLedger,
+  type Sandbox,
   writeAuthority,
   writeEvidenceArchive,
 } from "./promotion-fixtures.js";
-import { type ZipEntrySpec, buildZip } from "./zip-writer.js";
+import { buildZip, type ZipEntrySpec } from "./zip-writer.js";
 
 vi.setConfig({ testTimeout: 60_000 });
 

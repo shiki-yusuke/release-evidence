@@ -8,15 +8,15 @@
 // finds", so a future pack needs no test-code change to be covered.
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { validateBundle } from "../src/core/bundle.js";
 import { validateEvent } from "../src/core/event.js";
-import { checkReviewFindingAgainstVendoredVerifier } from "../src/shadow-cli/vendor-loader.js";
 import type { ExactRecord, ShadowEvaluation, ShadowEvaluationInput } from "../src/shadow/input.js";
+import { checkReviewFindingAgainstVendoredVerifier } from "../src/shadow-cli/vendor-loader.js";
 import { HAS_CONTRACTS_DIR } from "./helpers.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
