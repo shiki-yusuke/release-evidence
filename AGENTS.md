@@ -2,7 +2,7 @@
 
 ## Commands (run from repo root; pnpm only)
 - The built CLI requires Node.js `>=22.12.0`.
-- `CI=true pnpm install --frozen-lockfile` (development requires Node.js `>=22.13.0`, with Node.js 24 for local builds)
+- `CI=true pnpm install --frozen-lockfile` (development requires Node.js `^22.13.0 || ^24.0.0 || >=26.0.0`, with Node.js 24 for local builds)
 - `pnpm lint` (Biome 2 checks TypeScript in `src/` and `test/`) and `pnpm lint:fix` (applies safe fixes)
 - `pnpm typecheck` and `pnpm build` (both run `tsc -b` over `src/` and `test/` and emit to `dist/`)
 - `pnpm test` (Vitest runs `test/**/*.test.ts`)

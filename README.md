@@ -11,7 +11,7 @@ approved.
 ## See the core proof in 60 seconds
 
 The built CLI requires Node.js `>=22.12.0`. Building and testing this checkout requires
-Node.js `>=22.13.0` and pnpm 10. Use Node.js 24 for the following example:
+Node.js `^22.13.0 || ^24.0.0 || >=26.0.0` and pnpm 10. Use Node.js 24 for the following example:
 
 ```bash
 pnpm install --frozen-lockfile
