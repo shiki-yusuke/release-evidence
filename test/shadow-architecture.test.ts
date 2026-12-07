@@ -115,7 +115,7 @@
 // ラウンドを起こす根拠になるのは、迂回（adversarial evasion）ではなく新しい「事故的な誤配線」の
 // 形状がこれらの検査を素通りすると分かった場合のみである。
 
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -654,7 +654,10 @@ describe("shadow-core import detector: self-test on synthetic files (terra revie
   it("detects a dynamic import() built from a template literal with a substitution (fail-closed -- the substituted path can't be resolved statically, so it is flagged regardless of what the literal chunks say)", () => {
     const file = writeSyntheticFile(
       "dynamic-template.ts",
-      "export async function load(which: string) {\n  return import(`../shadow/${which}.js`);\n}\n",
+      `export async function load(which: string) {
+  return import(\`../shadow/\${which}.js\`);
+}
+`,
     );
     expect(findShadowCoreImports([file]).length).toBeGreaterThan(0);
   });
@@ -662,7 +665,10 @@ describe("shadow-core import detector: self-test on synthetic files (terra revie
   it("detects a dynamic import() built from a template literal with a substitution that names NO literal 'shadow' text at all (terra re-review round C: the old best-effort substring match would have missed this -- fail-closed flags it purely because it is unresolvable, not because of what it says)", () => {
     const file = writeSyntheticFile(
       "dynamic-template-innocuous-text.ts",
-      "export async function load(which: string) {\n  return import(`../core/${which}.js`);\n}\n",
+      `export async function load(which: string) {
+  return import(\`../core/\${which}.js\`);
+}
+`,
     );
     expect(findShadowCoreImports([file]).length).toBeGreaterThan(0);
   });

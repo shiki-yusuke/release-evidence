@@ -42,8 +42,8 @@ import type {
   CandidateReceipt,
   EvidenceRef,
   ExactRecord,
-  PrePromotionPredicateId,
   PredicateObservation,
+  PrePromotionPredicateId,
   ReceiptPredicate,
   ShadowEvaluation,
   ShadowEvaluationInput,
@@ -288,7 +288,7 @@ function validateEventCollectionSemantics(pool: ResolvedRecordPool): InputError[
   // predicate's own referent_unresolved territory (evalVerificationCoverage et al.).
   for (const { digest, event } of eventsByDigest) {
     const bundleRecord = resolveByDigest(pool, event.bundle_digest);
-    if (!bundleRecord || bundleRecord.kind !== "release_evidence_bundle") continue;
+    if (bundleRecord?.kind !== "release_evidence_bundle") continue;
     const bundle = parseBundleLike(bundleRecord.content);
     if (bundle && bundle.release_id !== event.release_id) {
       errors.push(
@@ -376,7 +376,7 @@ export function resolvePolicySnapshot(
 ): ExactRecord | null {
   if (input.policy.digest === null) return null;
   const record = resolveByDigest(pool, input.policy.digest);
-  if (!record || record.kind !== "policy_snapshot") return null;
+  if (record?.kind !== "policy_snapshot") return null;
   return record;
 }
 
@@ -958,7 +958,7 @@ export function evaluate(input: ShadowEvaluationInput): ShadowEvaluation {
   // (most visibly artifact_identity's) -- these two gates only ask "does anything resolve here
   // at all".
   const manifestRecord = resolveByDigest(pool, input.subject.selection_manifest_digest);
-  if (!manifestRecord || manifestRecord.kind !== "selection_manifest") {
+  if (manifestRecord?.kind !== "selection_manifest") {
     return finalize(input, inputDigest, inputManifestRecords, inputManifestDigest, {
       evaluation_status: "unknown",
       unknown_reasons: [
@@ -997,7 +997,7 @@ export function evaluate(input: ShadowEvaluationInput): ShadowEvaluation {
   // snapshot" declaration (input.ts's `absent_reason`) and is never gated here.
   if (input.policy.digest !== null) {
     const policyRecord = resolveByDigest(pool, input.policy.digest);
-    if (!policyRecord || policyRecord.kind !== "policy_snapshot") {
+    if (policyRecord?.kind !== "policy_snapshot") {
       return finalize(input, inputDigest, inputManifestRecords, inputManifestDigest, {
         evaluation_status: "unknown",
         unknown_reasons: [

@@ -685,6 +685,7 @@ function requireObservedAtMatches(record: ExactRecord): string[] {
 function scanNumericConfidenceFields(value: unknown, pathStr = ""): string[] {
   const violations: string[] = [];
   if (Array.isArray(value)) {
+    // biome-ignore lint/suspicious/useIterableCallbackReturn: kept identical to the upstream verify-fixtures.mjs copy
     value.forEach((item, i) =>
       violations.push(...scanNumericConfidenceFields(item, `${pathStr}[${i}]`)),
     );

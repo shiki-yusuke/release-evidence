@@ -27,7 +27,7 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import type { PromotionConfig } from "./config.js";
-import { type PromotionFoldResult, foldPromotionLedger } from "./fold.js";
+import { foldPromotionLedger, type PromotionFoldResult } from "./fold.js";
 import { EXIT, PromotionError, type PromotionEvent } from "./types.js";
 
 export interface GitOptions {

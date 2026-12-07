@@ -20,9 +20,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { createValidator } from "#vendor/schema-validator.mjs";
 import {
-  SHADOW_EVALUATOR_VERSION,
   evaluate,
   resolvePolicySnapshot,
+  SHADOW_EVALUATOR_VERSION,
 } from "../src/shadow/evaluate.js";
 import type { CandidateReceipt, ExactRecord, ShadowEvaluationInput } from "../src/shadow/input.js";
 import { resolveRecordPool } from "../src/shadow/resolver.js";

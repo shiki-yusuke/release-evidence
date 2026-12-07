@@ -2,7 +2,7 @@
 // (a human's self-reported acknowledgement, authority: none) must never become an input to
 // authorization here: no source, contract vendoring, or workflow may mention it. This is the
 // consumer-side half of that contract's "no veto / no gate" rule.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";

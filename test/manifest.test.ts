@@ -81,7 +81,7 @@ describe("buildManifest", () => {
     const { manifest } = buildManifest(dir);
 
     expect(Object.keys(manifest)).toEqual(["__proto__"]);
-    expect(manifest.__proto__).toBe(sha256("gotcha"));
+    expect(Object.getOwnPropertyDescriptor(manifest, "__proto__")?.value).toBe(sha256("gotcha"));
   });
 
   it("rejects two files that canonicalize to the same NFC path (NFC/NFD collision)", () => {

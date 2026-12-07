@@ -22,64 +22,64 @@ import {
 } from "./artifact.js";
 import {
   type AuthoritySnapshot,
-  PAGES_APPROVAL_TIER,
   authorityPath,
+  PAGES_APPROVAL_TIER,
   readAuthority,
 } from "./authority.js";
-import { type PromotionConfig, loadConfig } from "./config.js";
+import { loadConfig, type PromotionConfig } from "./config.js";
 import {
-  type PromotionFoldResult,
-  type PromotionState,
-  type TargetState,
   buildEvent,
   foldPromotionLedger,
   lockReasonsOf,
+  type PromotionFoldResult,
+  type PromotionState,
+  type TargetState,
   targetStateOf,
 } from "./fold.js";
 import {
   type CasContext,
   type CasHooks,
-  type GitRunner,
-  type LedgerRepo,
   casCommit,
   execGit,
+  type GitRunner,
+  type LedgerRepo,
   loadLedger,
   verifyRemote,
 } from "./git-cas.js";
 import {
   type Deployment,
+  matchesPromotion as defaultMatches,
   type FetchFn,
   GitHubProvider,
+  isSafeArtifactId,
   type MatchesPromotion,
   type PromotionMatchInput,
-  matchesPromotion as defaultMatches,
-  isSafeArtifactId,
   pagesDeploymentRequest,
   resolveRunArtifact,
 } from "./provider.js";
-import { TarError, readTar, withExtractedTar } from "./tar.js";
+import { readTar, TarError, withExtractedTar } from "./tar.js";
 import {
   type ApprovalEvent,
+  canonicalTarget,
   type DerivedPromotionId,
   EXIT,
   type ExternalEffect,
   type HumanConfirmation,
+  isCalendarTimestamp,
+  isTerminalState,
+  jcsDigest,
   PAGES_ENVIRONMENT,
   PromotionError,
   type PromotionEvent,
   type PromotionEventDraft,
   type PromotionId,
   type PromotionTarget,
+  promotionKey,
   type ReconcileRecord,
   TERMINAL_OUTCOME,
   type TerminalEvent,
-  canonicalTarget,
-  isCalendarTimestamp,
-  isTerminalState,
-  jcsDigest,
-  promotionKey,
 } from "./types.js";
-import { ZipError, extractZipEntries } from "./zip.js";
+import { extractZipEntries, ZipError } from "./zip.js";
 
 export type Flags = Record<string, string | boolean>;
 

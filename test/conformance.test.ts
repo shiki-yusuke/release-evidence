@@ -6,7 +6,7 @@
 // instead of the reference JS. A mismatch here means this implementation and the contract's
 // reference verifier have drifted apart.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateBundle } from "../src/core/bundle.js";

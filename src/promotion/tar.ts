@@ -148,7 +148,7 @@ export function readTar(buf: Buffer, limit = Number.MAX_SAFE_INTEGER): TarEntry[
   let longName: string | undefined;
   let pax: { path: string | undefined } | undefined;
   let at = 0;
-  for (;;) {
+  while (true) {
     if (at + BLOCK > buf.length) fail("archive ends without the two zero end blocks");
     if (isZero(buf, at, at + BLOCK)) {
       if (longName !== undefined || pax !== undefined) {
