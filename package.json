@@ -31,7 +31,7 @@
     "lint:fix": "biome check --write ."
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@types/node": "^22.20.8",
     "typescript": "^7.0.2",
     "typescript-ast": "npm:typescript@5.9.3",

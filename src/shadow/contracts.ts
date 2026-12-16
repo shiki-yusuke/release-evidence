@@ -558,10 +558,7 @@ const VERIFICATION_RECORD_CONTENT_SCHEMA_V0 = {
  * `other` carry no content contract this evaluator validates (spec.md non-goals) -- they pass
  * through resolver.ts untouched. */
 type ContractedRecordKind =
-  | "release_evidence_bundle"
-  | "release_event"
-  | "review_finding_record"
-  | "verification_record";
+  "release_evidence_bundle" | "release_event" | "review_finding_record" | "verification_record";
 
 const SUPPORTED_CONTENT_SCHEMA_VERSION: Record<ContractedRecordKind, string> = {
   release_evidence_bundle: "release-evidence/v0",
