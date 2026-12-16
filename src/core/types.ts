@@ -56,9 +56,7 @@ export interface Review {
 }
 
 export type ReviewOmittedCode =
-  | "scheduled_rebuild_deploys_reviewed_main"
-  | "legacy_release_predates_contract"
-  | "other";
+  "scheduled_rebuild_deploys_reviewed_main" | "legacy_release_predates_contract" | "other";
 
 export interface ReviewOmitted {
   code: ReviewOmittedCode;
@@ -109,12 +107,7 @@ export interface Bundle {
 }
 
 export type EventKind =
-  | "prepared"
-  | "deployed"
-  | "verified"
-  | "failed"
-  | "rolled_back"
-  | "attested";
+  "prepared" | "deployed" | "verified" | "failed" | "rolled_back" | "attested";
 export type Environment = "preview" | "staging" | "production" | null;
 export type Actor = "human" | "ci" | "cli";
 export type FailurePhase = "deploy" | "verification" | "post_verification";
