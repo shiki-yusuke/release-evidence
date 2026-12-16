@@ -126,13 +126,10 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const SRC_ROOT = path.join(REPO_ROOT, "src");
 const SHADOW_CORE_DIR = path.join(SRC_ROOT, "shadow");
 
+/** Read errors propagate on purpose: an unreadable subdirectory must fail the guard, not drop
+ * out of the scan while the other files keep the count check green. */
 function listTsFiles(dir: string): string[] {
-  let entries: import("node:fs").Dirent[];
-  try {
-    entries = readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return [];
-  }
+  const entries = readdirSync(dir, { withFileTypes: true });
   const out: string[] = [];
   for (const entry of entries) {
     const abs = path.join(dir, entry.name);
