@@ -268,6 +268,30 @@ function isRequireLikeCall(
   );
 }
 
+/** Parses with the pinned TypeScript 5.9 parser ("typescript-ast") and fails CLOSED on any
+ * syntax diagnostic. The compiler is TypeScript 7, so src/** may one day use syntax 5.9 cannot
+ * parse; error recovery would then hand this scan a partial AST that can silently drop an
+ * import. `parseDiagnostics` is internal to 5.9 but stable under the exact pin. */
+function parseSourceFileStrict(fileName: string, text: string): ts.SourceFile {
+  const sourceFile = ts.createSourceFile(
+    fileName,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
+  const diagnostics = (sourceFile as unknown as { parseDiagnostics?: readonly ts.Diagnostic[] })
+    .parseDiagnostics;
+  if (diagnostics === undefined) {
+    throw new Error("typescript-ast no longer exposes parseDiagnostics; re-check the pin");
+  }
+  if (diagnostics.length > 0) {
+    const first = ts.flattenDiagnosticMessageText(diagnostics[0]?.messageText ?? "", "\n");
+    throw new Error(`${fileName}: TypeScript 5.9 cannot parse this file (${first})`);
+  }
+  return sourceFile;
+}
+
 /** Walks the real TypeScript AST (not a line-oriented regex) collecting every module specifier
  * reachable via: a static `import ... from "..."` (single-line or multiline -- the AST has no
  * concept of "line" at all, so formatting cannot hide one), an `export ... from "..."`, a dynamic
@@ -276,13 +300,7 @@ function isRequireLikeCall(
  * any argument, or a chained `createRequire(...)(...)` -- terra round D, same "any argument
  * shape" fail-closed treatment as dynamic `import()`). */
 function collectModuleSpecifiers(fileName: string, text: string): SpecifierHit[] {
-  const sourceFile = ts.createSourceFile(
-    fileName,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
+  const sourceFile = parseSourceFileStrict(fileName, text);
   const hits: SpecifierHit[] = [];
   const { localNames: createRequireNames, namespaceNames } =
     collectCreateRequireBindings(sourceFile);
@@ -446,13 +464,7 @@ function collectEvalAndFunctionConstructorHits(
   fileName: string,
   text: string,
 ): Array<"eval" | "Function"> {
-  const sourceFile = ts.createSourceFile(
-    fileName,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
+  const sourceFile = parseSourceFileStrict(fileName, text);
   const hits: Array<"eval" | "Function"> = [];
   function visit(node: ts.Node): void {
     if (
@@ -928,5 +940,14 @@ describe("terra round G self-test on synthetic files (G-2: process.getBuiltinMod
     );
     expect(findForbiddenIdentifierUsages([file])).toEqual([]);
     expect(findEvalAndFunctionConstructorUsages([file])).toEqual([]);
+  });
+
+  it("fails CLOSED on a file the pinned TypeScript 5.9 parser cannot parse (error recovery must not hand the scan a partial AST that drops an import)", () => {
+    const file = writeSyntheticFile(
+      "unparsable.ts",
+      'import { a from "../shadow/evaluate.js";\nexport const = ;\n',
+    );
+    expect(() => findDisallowedDynamicImportLiterals([file])).toThrow(/cannot parse/);
+    expect(() => findEvalAndFunctionConstructorUsages([file])).toThrow(/cannot parse/);
   });
 });
