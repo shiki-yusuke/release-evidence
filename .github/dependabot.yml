@@ -13,6 +13,11 @@ updates:
       # allow APIs that do not exist on the lowest engines version.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # typescript-ast is TypeScript 5 kept only for its JS compiler API, which
+      # test/shadow-architecture.test.ts uses to parse src/**. TypeScript 7 (the
+      # compiler in "typescript") has no JS API, so this alias must stay on 5.x.
+      - dependency-name: "typescript-ast"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
